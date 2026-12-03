@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-qtile-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `fdd0a34`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, qtile started on its upstream defaults, without Kiro's config.
+
+### Technical Details
+- its own session entry "Kiro Qtile" (`usr/share/xsessions/kiro-qtile.desktop` → `usr/bin/kiro-qtile-session`)
+  seeds `.config/qtile` with `kiro-seed-config`, exports `DESKTOP_SESSION=qtile` and runs `qtile start -b x11`; the upstream
+  entry is hidden (`kiro-qtile-hide-upstream-session` + pacman hook; the recipe's `.install` hides on install, un-hides
+  on removal). The recipe depends on what the session needs to start, instead of leaving it to ATT's install list.
+
+### Files Modified
+- `usr/bin/kiro-qtile-session`
+- `usr/bin/kiro-qtile-hide-upstream-session`
+- `usr/share/xsessions/kiro-qtile.desktop`
+- `usr/share/libalpm/hooks/kiro-qtile-hide-upstream-session.hook`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.11.20
 
 ### What Changed
