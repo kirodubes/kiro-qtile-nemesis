@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.05
+
+### What Changed
+- **The volume icon in the tray is white** (Erik: it was black on the dark bar). qtile's tray told the tray icons
+  no colours, so GTK drew volctl's speaker (a symbolic icon, via snixembed) in its default black.
+
+### Technical Details
+- `config.py`: `KiroSystray`, a `widget.Systray` that sets `_NET_SYSTEM_TRAY_COLORS` (white, then error / warning /
+  success) on the tray window in the same request batch that announces the tray. GTK reads the colours when an icon
+  docks; set later (after the icon is there) they change nothing. Tested on picard as newuser: white after login
+  and after super+shift+r (qtile builds a new tray then). Neither a dark `GTK_THEME` for snixembed nor the Kiro
+  GTK/icon theme helped.
+
+### Files Modified
+- `etc/skel/.config/qtile/config.py`
+
 ## 2026.12.03
 
 ### What Changed
